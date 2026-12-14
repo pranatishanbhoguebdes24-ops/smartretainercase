@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Pairing &amp; Profile Setup — KindCase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2b63c2184da4223e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-alabaster': '#F8F9FA',
+        'calming-mint': '#2EC4B6',
+        'warm-coral': '#FF9F1C',
+        'dark-slate': '#121826',
+        'mint-tint': '#E5F4F0',
+        'mint-ink': '#005049',
+        'coral-tint': '#FFEEE0',
+        'coral-ink': '#683D00',
+        'neutral-muted': '#E1E3E4',
+        'status-green': '#22C55E',
+        'surface': '#F8F9FA',
+        'on-surface': '#121826',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#121826',
+        'surface-muted': '#F0F1F2',
+        'on-surface-muted': '#5C5F60',
+        'primary': '#006A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5F4F0',
+        'on-primary-container': '#003732',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#683D00',
+        'outline': '#E1E3E4',
+        'outline-subtle': '#F0F1F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Acme"', 'sans-serif'],
+        'headline': ['"Acme"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-md">
+
+    <!-- Contextual Task Flow Header (Back button, no root tabs) -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface-card border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pair Smart Case</h1>
+
+      <span class="rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-xs tabular-nums" data-design-text-token="label-xs">Setup</span>
+    </header>
+
+    <!-- Main Task Flow Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Bluetooth Case Discovery -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Nearby smart case" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-11 h-11 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bluetooth_searching</span>
+            </span>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">KindCase Mini</h2>
+              <p class="font-body text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">Case #KC-4082 • 94% battery</p>
+            </div>
+          </div>
+
+          <span id="pair-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-calming-mint" aria-hidden="true"></span>
+            <span id="pair-status-text" class="font-label text-label-xs" data-design-text-token="label-xs">Found</span>
+          </span>
+        </div>
+
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Keep your case lid open nearby so your phone can link to it over Bluetooth.
+        </p>
+
+        <button id="connect-case-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.99]">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">bluetooth_connected</span>
+          <span id="connect-btn-label" data-design-text-token="label-sm">Connect Case</span>
+        </button>
+      </section>
+
+      <!-- Card 2: Assign to Child Profile -->
+      <section aria-label="Assign to child profile" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-md">
+        <div>
+          <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Who is this case for?</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Link it to a child profile for tailored reminders</p>
+        </div>
+
+        <!-- Existing or New Profile Selector -->
+        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Select profile">
+          <button type="button" data-child="Maya" class="child-pill rounded-lg border border-outline bg-surface px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-card hover:bg-surface-muted">
+            <span data-design-text-token="label-sm">Maya</span>
+          </button>
+          <button type="button" data-child="Leo" class="child-pill rounded-lg border border-outline bg-surface px-gutter-sm py-gutter-sm font-label text-label-sm text-on-surface-card hover:bg-surface-muted">
+            <span data-design-text-token="label-sm">Leo</span>
+          </button>
+          <button type="button" data-child="New" aria-pressed="true" class="child-pill rounded-lg border border-primary bg-primary-container px-gutter-sm py-gutter-sm font-label text-label-sm text-on-primary-container">
+            <span data-design-text-token="label-sm">+ New</span>
+          </button>
+        </div>
+
+        <!-- Child Name Field -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="child-name-input" class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Child&#39;s first name</label>
+          <input id="child-name-input" type="text" value="Sam" class="w-full rounded-lg border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <!-- Appliance Type -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Retainer type</span>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Retainer type">
+            <button type="button" aria-pressed="true" class="appliance-pill rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-xs">
+              <span data-design-text-token="label-xs">Upper + Lower</span>
+            </button>
+            <button type="button" aria-pressed="false" class="appliance-pill rounded-full bg-surface-muted text-on-surface-muted px-gutter-sm py-gutter-xs font-label text-label-xs hover:text-on-surface">
+              <span data-design-text-token="label-xs">Upper Only</span>
+            </button>
+            <button type="button" aria-pressed="false" class="appliance-pill rounded-full bg-surface-muted text-on-surface-muted px-gutter-sm py-gutter-xs font-label text-label-xs hover:text-on-surface">
+              <span data-design-text-token="label-xs">Night Guard</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Wear Goal -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Daily wear goal</span>
+          <div class="inline-flex rounded-full bg-surface-muted p-gutter-xs gap-gutter-xs" role="group" aria-label="Daily wear goal">
+            <button type="button" class="goal-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs text-on-surface-muted">
+              <span data-design-text-token="label-xs">10h</span>
+            </button>
+            <button type="button" class="goal-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs text-on-surface-muted">
+              <span data-design-text-token="label-xs">20h</span>
+            </button>
+            <button type="button" aria-pressed="true" class="goal-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs bg-surface-card text-primary shadow-sm">
+              <span data-design-text-token="label-xs">22h</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Primary CTA Footer -->
+    <footer class="flex flex-col gap-gutter-xs pt-gutter-xs">
+      <button id="save-pair-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]">
+        <span id="save-pair-label" data-design-text-token="label-lg">Pair &amp; Save Profile</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+      </button>
+      <p id="save-feedback" class="hidden font-body text-label-xs text-primary text-center" data-design-text-token="label-xs">
+        Sam&#39;s KindCase Mini is paired and ready!
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var connectBtn = document.getElementById('connect-case-btn');
+      var connectLabel = document.getElementById('connect-btn-label');
+      var pairStatus = document.getElementById('pair-status-text');
+      var connected = false;
+
+      if (connectBtn) {
+        connectBtn.addEventListener('click', function () {
+          connected = !connected;
+          connectLabel.textContent = connected ? 'Connected' : 'Connect Case';
+          pairStatus.textContent = connected ? 'Paired' : 'Found';
+        });
+      }
+
+      document.querySelectorAll('.child-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.child-pill').forEach(function (p) {
+            p.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
+            p.classList.add('border-outline', 'bg-surface', 'text-on-surface-card');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          pill.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+          pill.classList.remove('border-outline', 'bg-surface', 'text-on-surface-card');
+          pill.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      document.querySelectorAll('.appliance-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.appliance-pill').forEach(function (p) {
+            p.classList.remove('bg-primary-container', 'text-on-primary-container');
+            p.classList.add('bg-surface-muted', 'text-on-surface-muted');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          pill.classList.add('bg-primary-container', 'text-on-primary-container');
+          pill.classList.remove('bg-surface-muted', 'text-on-surface-muted');
+          pill.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      document.querySelectorAll('.goal-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.goal-pill').forEach(function (p) {
+            p.classList.remove('bg-surface-card', 'text-primary', 'shadow-sm');
+            p.classList.add('text-on-surface-muted');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          pill.classList.add('bg-surface-card', 'text-primary', 'shadow-sm');
+          pill.classList.remove('text-on-surface-muted');
+          pill.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      var saveBtn = document.getElementById('save-pair-btn');
+      var saveFeedback = document.getElementById('save-feedback');
+      if (saveBtn && saveFeedback) {
+        saveBtn.addEventListener('click', function () {
+          saveFeedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

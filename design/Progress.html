@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress — KindCase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2b63c2184da4223e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-alabaster': '#F8F9FA',
+        'calming-mint': '#2EC4B6',
+        'warm-coral': '#FF9F1C',
+        'dark-slate': '#121826',
+        'mint-tint': '#E5F4F0',
+        'mint-ink': '#005049',
+        'coral-tint': '#FFEEE0',
+        'coral-ink': '#683D00',
+        'neutral-muted': '#E1E3E4',
+        'status-green': '#22C55E',
+        'surface': '#F8F9FA',
+        'on-surface': '#121826',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#121826',
+        'surface-muted': '#F0F1F2',
+        'on-surface-muted': '#5C5F60',
+        'primary': '#006A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5F4F0',
+        'on-primary-container': '#003732',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#683D00',
+        'outline': '#E1E3E4',
+        'outline-subtle': '#F0F1F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Acme"', 'sans-serif'],
+        'headline': ['"Acme"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between relative">
+
+    <!-- Top Header (Shell Parity with Home / Dashboard & Find & Care) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Profile Switcher Pill -->
+        <div class="relative">
+          <button id="profile-switcher-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm" id="profile-initial" data-design-text-token="label-sm">M</span>
+            <span class="font-label text-label-lg text-on-surface-card" id="profile-name" data-design-text-token="label-lg">Maya</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div id="profile-menu" role="listbox" aria-label="Switch child profile" class="hidden absolute left-0 mt-gutter-xs w-44 rounded-lg bg-surface-card border border-outline shadow-lg p-gutter-xs z-30">
+            <button type="button" role="option" aria-selected="true" data-profile="Maya" data-initial="M" data-battery="84" data-days="24" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Maya (Upper + Lower)</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-profile="Leo" data-initial="L" data-battery="92" data-days="27" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm text-on-surface-card hover:bg-surface-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Leo (Night Guard)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Battery Indicator -->
+        <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="Case battery 84 percent" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">battery_5_bar</span>
+          <span id="battery-value" class="font-label text-label-sm text-on-surface-card tabular-nums" data-design-text-token="label-sm">84%</span>
+        </div>
+      </div>
+
+      <!-- Connection Health Pill -->
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle px-gutter-sm py-gutter-xs shadow-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Case connected" class="inline-block w-2 h-2 rounded-full bg-status-green"></span>
+          <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">Last synced 18s ago</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Daily goal: 22 hrs</span>
+      </div>
+    </header>
+
+    <!-- Main Progress Content -->
+    <main class="flex-1 px-page-margin pb-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Monthly Compliance Summary -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Monthly compliance summary" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Monthly Compliance</h1>
+            <p id="compliance-summary-text" class="font-body text-body-md text-on-surface-card tabular-nums" data-design-text-token="body-md">24 of 30 days met your goal</p>
+          </div>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs">
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">80%</span>
+          </span>
+        </div>
+
+        <!-- Goal Progress Bar -->
+        <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="30">
+          <div class="h-full w-[80%] rounded-full bg-calming-mint"></div>
+        </div>
+
+        <!-- 3-Stat Row -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <div class="rounded-lg bg-surface p-gutter-sm border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Avg wear</span>
+            <span class="font-title text-title-md text-on-surface-card tabular-nums" data-design-text-token="title-md">21.6 hrs</span>
+          </div>
+          <div class="rounded-lg bg-surface p-gutter-sm border border-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Best streak</span>
+            <span class="font-title text-title-md text-on-surface-card tabular-nums" data-design-text-token="title-md">12 days</span>
+          </div>
+          <div class="rounded-lg bg-secondary-container p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-xs text-on-secondary-container" data-design-text-token="label-xs">Freezes</span>
+            <span class="font-title text-title-md text-on-secondary-container tabular-nums" data-design-text-token="title-md">2 left</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Orthodontist Smile Log (Horizontal Photo Timeline) -->
+      <section aria-label="Orthodontist Smile Log" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Orthodontist Smile Log</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Monthly smile check-ins</p>
+          </div>
+          <button id="add-selfie-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-sm">Add Selfie</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Photo Timeline -->
+        <div class="flex gap-gutter-sm overflow-x-auto pb-gutter-xs" role="list" aria-label="Monthly smile selfies">
+          <!-- Sep -->
+          <article role="listitem" class="shrink-0 w-24 flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm0NlmGz6V33b6_D0pkVMYErqqLGPvUDwbNlOiIoWtECDsgGPxBWNAPgbhnANa8bKxOulqV0WIGsBpN2DbHIheYICEZC-pwVSy3QKYXKj8BfcTeO_0NhPXTYMozfP7o5PR-ia3uHmbNjN6D8QM2mEigF4RO9I1og44WkPtqHmRsj0p-BmYCXC7AyepqohwvxdgELA_kNo1eNN0B8XqmvbI9IyWFvufYr8Waz7kzNgojW8OSA" alt="Maya September smile check-in" class="w-24 h-28 object-cover rounded-lg border border-outline-subtle" data-stitch-original-src="04ee2b7872c40e4a===../../images/smile_sep.jpg">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-xs text-on-surface-card" data-design-text-token="label-xs">Sep</span>
+              <span class="font-label text-label-xs text-primary tabular-nums" data-design-text-token="label-xs">Mo 1</span>
+            </div>
+          </article>
+
+          <!-- Oct -->
+          <article role="listitem" class="shrink-0 w-24 flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJkusFgL2bt_dbDdtaClMhODfwUmAiSZlS00VLhziRUNSufl-fQy8kAbDl-DXdKRjDhd52eYcHFzD_DX2e3EjmhwYz-Z6Hpb7R1RJHWBcX9Lxj9RuvOrcSVTE6FHfnqjMrz9Aq0hhye3AB057k_3rKF9jCF-C9MwKhIBPsTecMSEYBloJYdTZ_L0NOW1lSp4no-91qxasEYGBnqxA-tAw3Nu1YN-9miyMTzSCMnIb_lvk9" alt="Maya October smile check-in" class="w-24 h-28 object-cover rounded-lg border border-outline-subtle" data-stitch-original-src="be70caf1228727fc===../../images/smile_oct.jpg">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-xs text-on-surface-card" data-design-text-token="label-xs">Oct</span>
+              <span class="font-label text-label-xs text-primary tabular-nums" data-design-text-token="label-xs">Mo 2</span>
+            </div>
+          </article>
+
+          <!-- Nov -->
+          <article role="listitem" class="shrink-0 w-24 flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYCf4S3BRjY4tZaNFI4Fn_Z03Wg0H7qK4iCUBn8pvIpCFkN_-MAr9H9lP7jH3lWyD1m-J10yaVj9uQ2hnHeSU9pZsyu_oBuTF4aa5N6EsOc4pQPoUzzLdsrZzqM51qvxxSeDxT3QHhFbMG9CdJkn_yH_wTncc5q3rPRtzGSoTMF7bnnKjxylrr8hGJA3UnqN27UAVVaiKujzY9ZkA5S3phY5i-12SWlzCuOAZ8r99x7unNTQ" alt="Maya November smile check-in" class="w-24 h-28 object-cover rounded-lg border border-outline-subtle" data-stitch-original-src="6a951198e5fef4d2===../../images/smile_nov.jpg">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-xs text-on-surface-card" data-design-text-token="label-xs">Nov</span>
+              <span class="font-label text-label-xs text-primary tabular-nums" data-design-text-token="label-xs">Mo 3</span>
+            </div>
+          </article>
+
+          <!-- Dec Prompt Slot -->
+          <button id="timeline-add-slot" type="button" class="shrink-0 w-24 h-28 rounded-lg border border-dashed border-primary bg-surface flex flex-col items-center justify-center gap-gutter-xs text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Dec • Due</span>
+          </button>
+        </div>
+
+        <p id="selfie-feedback" class="hidden font-body text-label-xs text-primary" data-design-text-token="label-xs">
+          Camera ready — snap a quick front-facing smile photo in good light.
+        </p>
+      </section>
+
+      <!-- Card 3: Share with Dentist / Export Report -->
+      <section aria-label="Share wear history with dentist" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Orthodontist Visit Ready</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Share Maya&#39;s 30-day wear log with your dentist</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+          </span>
+        </div>
+
+        <button id="export-report-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          <span id="export-btn-text" data-design-text-token="label-lg">Export Report (PDF / CSV)</span>
+        </button>
+
+        <p id="export-feedback" class="hidden font-body text-label-xs text-primary text-center" data-design-text-token="label-xs">
+          30-day wear summary prepared in PDF &amp; CSV formats.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs — Shell Parity, Progress Active) -->
+    <nav aria-label="Primary navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="sticky bottom-0 left-0 right-0 z-20 bg-surface-card border-t border-outline-subtle px-gutter-sm py-gutter-sm shadow-[0_-4px_20px_-2px_rgba(18,24,38,0.04)]">
+      <div role="tablist" aria-label="Main tabs" class="grid grid-cols-4">
+        <button role="tab" id="tab-home" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-xs">Home</span>
+        </button>
+        <button role="tab" id="tab-find" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-xs">Find &amp; Care</span>
+        </button>
+        <button role="tab" id="tab-progress" aria-selected="true" tabindex="0" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary font-label text-label-xs">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-xs">Progress</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-xs">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var switcherBtn = document.getElementById('profile-switcher-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      var profileName = document.getElementById('profile-name');
+      var profileInitial = document.getElementById('profile-initial');
+      var batteryValue = document.getElementById('battery-value');
+      var complianceText = document.getElementById('compliance-summary-text');
+
+      if (switcherBtn && profileMenu) {
+        switcherBtn.addEventListener('click', function () {
+          var isHidden = profileMenu.classList.contains('hidden');
+          profileMenu.classList.toggle('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!switcherBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        profileMenu.querySelectorAll('.profile-option').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            profileName.textContent = opt.getAttribute('data-profile');
+            profileInitial.textContent = opt.getAttribute('data-initial');
+            batteryValue.textContent = opt.getAttribute('data-battery') + '%';
+            complianceText.textContent = opt.getAttribute('data-days') + ' of 30 days met your goal';
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      var addSelfieBtn = document.getElementById('add-selfie-btn');
+      var timelineSlot = document.getElementById('timeline-add-slot');
+      var selfieFeedback = document.getElementById('selfie-feedback');
+
+      function showSelfieNote() {
+        if (selfieFeedback) selfieFeedback.classList.remove('hidden');
+      }
+      if (addSelfieBtn) addSelfieBtn.addEventListener('click', showSelfieNote);
+      if (timelineSlot) timelineSlot.addEventListener('click', showSelfieNote);
+
+      var exportBtn = document.getElementById('export-report-btn');
+      var exportFeedback = document.getElementById('export-feedback');
+      if (exportBtn && exportFeedback) {
+        exportBtn.addEventListener('click', function () {
+          exportFeedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

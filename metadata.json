@@ -1,0 +1,6 @@
+{
+  "name": "KindCase",
+  "description": "Gentle, automatic smart retainer case tracker and daily wear compliance companion for families.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

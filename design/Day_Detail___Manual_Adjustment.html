@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Detail &amp; Manual Adjustment — KindCase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2b63c2184da4223e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-alabaster': '#F8F9FA',
+        'calming-mint': '#2EC4B6',
+        'warm-coral': '#FF9F1C',
+        'dark-slate': '#121826',
+        'mint-tint': '#E5F4F0',
+        'mint-ink': '#005049',
+        'coral-tint': '#FFEEE0',
+        'coral-ink': '#683D00',
+        'neutral-muted': '#E1E3E4',
+        'status-green': '#22C55E',
+        'surface': '#F8F9FA',
+        'on-surface': '#121826',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#121826',
+        'surface-muted': '#F0F1F2',
+        'on-surface-muted': '#5C5F60',
+        'primary': '#006A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5F4F0',
+        'on-primary-container': '#003732',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#683D00',
+        'outline': '#E1E3E4',
+        'outline-subtle': '#F0F1F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Acme"', 'sans-serif'],
+        'headline': ['"Acme"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-md">
+
+    <!-- Contextual Header (Task Flow: Back button, no root tabs) -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface-card border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <div class="text-center">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thu, Dec 3</h1>
+        <p class="font-body text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Maya • 22h daily goal</p>
+      </div>
+
+      <span id="day-status-pill" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs">
+        <span class="w-2 h-2 rounded-full bg-warm-coral" aria-hidden="true"></span>
+        <span id="day-status-text" class="font-label text-label-xs tabular-nums" data-design-text-token="label-xs">18.4 hrs</span>
+      </span>
+    </header>
+
+    <!-- Main Day Detail Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Wear Summary & Session Timeline -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Daily wear sessions" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Wear Timeline</h2>
+          <span id="total-hours-label" class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">18.4 / 22 hrs</span>
+        </div>
+
+        <!-- Proportional Day Bar -->
+        <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden flex gap-0.5" aria-hidden="true">
+          <div class="h-full w-[30%] bg-calming-mint rounded-l-full"></div>
+          <div class="h-full w-[8%] bg-warm-coral"></div>
+          <div class="h-full w-[25%] bg-calming-mint"></div>
+          <div class="h-full w-[7%] bg-warm-coral"></div>
+          <div class="h-full w-[30%] bg-calming-mint rounded-r-full"></div>
+        </div>
+
+        <!-- Session Rows -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between rounded-lg bg-surface p-gutter-sm border border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-calming-mint" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-surface-card" data-design-text-token="body-sm">In mouth (3 sessions)</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-card tabular-nums" data-design-text-token="label-sm">18.4 hrs</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-lg bg-secondary-container p-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-warm-coral" aria-hidden="true"></span>
+              <span class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">Out of case / meals</span>
+            </div>
+            <span class="font-label text-label-sm text-on-secondary-container tabular-nums" data-design-text-token="label-sm">3.6 hrs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Shame-Free Manual Adjustment -->
+      <section aria-label="Add missed wear time" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div>
+          <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Forgot to use your case?</h2>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            If your retainers were worn without the case nearby, add that time here.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-add="0.5" class="add-time-btn rounded-full border border-outline bg-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-card hover:bg-primary-container hover:border-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">+ 30m</span>
+          </button>
+          <button type="button" data-add="1.0" class="add-time-btn rounded-full border border-outline bg-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-card hover:bg-primary-container hover:border-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">+ 1 hr</span>
+          </button>
+          <button type="button" data-add="2.0" class="add-time-btn rounded-full border border-outline bg-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-card hover:bg-primary-container hover:border-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">+ 2 hrs</span>
+          </button>
+        </div>
+
+        <p id="manual-feedback" class="hidden font-body text-label-xs text-primary" data-design-text-token="label-xs">
+          Added! Updated Thursday&#39;s total wear time.
+        </p>
+      </section>
+
+      <!-- Card 3: Streak Freeze Protection -->
+      <section aria-label="Apply streak freeze" class="rounded-xl bg-secondary-container text-on-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-on-secondary-container" data-design-text-token="title-md">Protect your 12-day streak</h2>
+            <p class="font-body text-body-sm text-coral-ink text-pretty" data-design-text-token="body-sm">
+              Busy days happen. Use 1 of your 2 streak freezes to keep your streak going.
+            </p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-surface-card text-warm-coral inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ac_unit</span>
+          </span>
+        </div>
+
+        <button id="freeze-btn" data-component-id="button-warm" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-surface-card text-coral-ink px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md text-warm-coral" aria-hidden="true">ac_unit</span>
+          <span id="freeze-btn-text" data-design-text-token="label-sm">Apply Streak Freeze (2 left)</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Primary Save Footer -->
+    <footer>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99]">
+        <span data-design-text-token="label-lg">Save Changes</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var hours = 18.4;
+      var totalLabel = document.getElementById('total-hours-label');
+      var dayStatusText = document.getElementById('day-status-text');
+      var manualFeedback = document.getElementById('manual-feedback');
+
+      document.querySelectorAll('.add-time-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var delta = parseFloat(btn.getAttribute('data-add'));
+          hours = Math.min(24, hours + delta);
+          totalLabel.textContent = hours.toFixed(1) + ' / 22 hrs';
+          dayStatusText.textContent = hours.toFixed(1) + ' hrs';
+          if (manualFeedback) manualFeedback.classList.remove('hidden');
+        });
+      });
+
+      var freezeBtn = document.getElementById('freeze-btn');
+      var freezeText = document.getElementById('freeze-btn-text');
+      var frozen = false;
+      if (freezeBtn) {
+        freezeBtn.addEventListener('click', function () {
+          frozen = !frozen;
+          freezeText.textContent = frozen ? 'Streak Protected (1 left)' : 'Apply Streak Freeze (2 left)';
+          dayStatusText.textContent = frozen ? 'Protected' : hours.toFixed(1) + ' hrs';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

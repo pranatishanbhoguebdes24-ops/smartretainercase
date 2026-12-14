@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — KindCase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2b63c2184da4223e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-alabaster': '#F8F9FA',
+        'calming-mint': '#2EC4B6',
+        'warm-coral': '#FF9F1C',
+        'dark-slate': '#121826',
+        'mint-tint': '#E5F4F0',
+        'mint-ink': '#005049',
+        'coral-tint': '#FFEEE0',
+        'coral-ink': '#683D00',
+        'neutral-muted': '#E1E3E4',
+        'status-green': '#22C55E',
+        'surface': '#F8F9FA',
+        'on-surface': '#121826',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#121826',
+        'surface-muted': '#F0F1F2',
+        'on-surface-muted': '#5C5F60',
+        'primary': '#006A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5F4F0',
+        'on-primary-container': '#003732',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#683D00',
+        'outline': '#E1E3E4',
+        'outline-subtle': '#F0F1F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Acme"', 'sans-serif'],
+        'headline': ['"Acme"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between relative">
+
+    <!-- Top Header (Shell Parity with Home, Find & Care, Progress) -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Profile Switcher Pill -->
+        <div class="relative">
+          <button id="profile-switcher-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm" id="profile-initial" data-design-text-token="label-sm">M</span>
+            <span class="font-label text-label-lg text-on-surface-card" id="profile-name" data-design-text-token="label-lg">Maya</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div id="profile-menu" role="listbox" aria-label="Switch child profile" class="hidden absolute left-0 mt-gutter-xs w-44 rounded-lg bg-surface-card border border-outline shadow-lg p-gutter-xs z-30">
+            <button type="button" role="option" aria-selected="true" data-profile="Maya" data-initial="M" data-battery="84" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Maya (Upper + Lower)</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-profile="Leo" data-initial="L" data-battery="92" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm text-on-surface-card hover:bg-surface-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Leo (Night Guard)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Battery Indicator -->
+        <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="Case battery 84 percent" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">battery_5_bar</span>
+          <span id="battery-value" class="font-label text-label-sm text-on-surface-card tabular-nums" data-design-text-token="label-sm">84%</span>
+        </div>
+      </div>
+
+      <!-- Connection Health Pill -->
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle px-gutter-sm py-gutter-xs shadow-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Case connected" class="inline-block w-2 h-2 rounded-full bg-status-green"></span>
+          <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">Last synced 18s ago</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Daily goal: 22 hrs</span>
+      </div>
+    </header>
+
+    <!-- Main Settings Content -->
+    <main class="flex-1 px-page-margin pb-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Card 1: Wear Goal, Meal Timer & Quiet Hours -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Wear goals and schedule" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Goals &amp; Schedule</h1>
+
+        <!-- Daily Wear Goal Slider -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="wear-goal-slider" class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Daily wear goal</label>
+            <span id="wear-goal-readout" class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">22 hrs/day</span>
+          </div>
+          <input id="wear-goal-slider" type="range" min="16" max="24" step="0.5" value="22" class="w-full accent-primary cursor-pointer">
+          <div class="flex justify-between font-label text-label-xs text-on-surface-muted tabular-nums">
+            <span data-design-text-token="label-xs">16 hrs</span>
+            <span data-design-text-token="label-xs">24 hrs</span>
+          </div>
+        </div>
+
+        <hr class="border-outline-subtle">
+
+        <!-- Smart Meal Timer Duration -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-card block" data-design-text-token="label-sm">Smart meal timer</span>
+            <span class="font-body text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Nudge when left in case</span>
+          </div>
+          <div class="inline-flex rounded-full bg-surface-muted p-gutter-xs gap-gutter-xs" role="group" aria-label="Meal timer duration">
+            <button type="button" data-duration="30" class="duration-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs text-on-surface-muted hover:text-on-surface">
+              <span data-design-text-token="label-xs">30m</span>
+            </button>
+            <button type="button" data-duration="45" aria-pressed="true" class="duration-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs bg-surface-card text-primary shadow-sm">
+              <span data-design-text-token="label-xs">45 min</span>
+            </button>
+            <button type="button" data-duration="60" class="duration-pill rounded-full px-gutter-sm py-gutter-xs font-label text-label-xs text-on-surface-muted hover:text-on-surface">
+              <span data-design-text-token="label-xs">60m</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-outline-subtle">
+
+        <!-- Quiet Hours Schedule -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-primary-container text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">bedtime</span>
+            </span>
+            <div>
+              <span class="font-label text-label-sm text-on-surface-card block" data-design-text-token="label-sm">Quiet Hours</span>
+              <span class="font-body text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">10:00 PM – 7:00 AM</span>
+            </div>
+          </div>
+          <span class="rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+        </div>
+      </section>
+
+      <!-- Card 2: Granular Notification Toggles -->
+      <section aria-label="Notification preferences" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Gentle Nudges &amp; Alerts</h2>
+
+        <div class="flex flex-col divide-y divide-outline-subtle">
+          <!-- Meal timer -->
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Meal timer</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Meal timer notifications" class="notif-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-calming-mint p-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+          <!-- Daily last-call nudge -->
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Daily last-call nudge</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Daily last-call nudge" class="notif-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-calming-mint p-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+          <!-- Hygiene reminder -->
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Hygiene reminder</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Hygiene reminder" class="notif-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-calming-mint p-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+          <!-- Low battery -->
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Low battery</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Low battery alert" class="notif-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-calming-mint p-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+          <!-- Out-of-range alert -->
+          <div class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-card" data-design-text-token="body-md">Out-of-range alert</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle Out-of-range alert" class="notif-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-neutral-muted p-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change ease-state-change"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Manage Profiles -->
+      <section aria-label="Manage Profiles" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface-card" data-design-text-token="title-md">Manage Profiles</h2>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-xs hover:opacity-90">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-xs">Add Profile</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between rounded-lg bg-surface p-gutter-sm border border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">M</span>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-card block" data-design-text-token="label-sm">Maya</span>
+                <span class="font-body text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Upper + Lower • 22h goal</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded-lg bg-surface p-gutter-sm border border-outline-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center font-label text-label-sm" data-design-text-token="label-sm">L</span>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-card block" data-design-text-token="label-sm">Leo</span>
+                <span class="font-body text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Night Guard • 10h goal</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs — Shell Parity, Settings Active) -->
+    <nav aria-label="Primary navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="sticky bottom-0 left-0 right-0 z-20 bg-surface-card border-t border-outline-subtle px-gutter-sm py-gutter-sm shadow-[0_-4px_20px_-2px_rgba(18,24,38,0.04)]">
+      <div role="tablist" aria-label="Main tabs" class="grid grid-cols-4">
+        <button role="tab" id="tab-home" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-xs">Home</span>
+        </button>
+        <button role="tab" id="tab-find" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-xs">Find &amp; Care</span>
+        </button>
+        <button role="tab" id="tab-progress" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-xs">Progress</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="true" tabindex="0" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary font-label text-label-xs">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-xs">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var switcherBtn = document.getElementById('profile-switcher-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      var profileName = document.getElementById('profile-name');
+      var profileInitial = document.getElementById('profile-initial');
+      var batteryValue = document.getElementById('battery-value');
+
+      if (switcherBtn && profileMenu) {
+        switcherBtn.addEventListener('click', function () {
+          var isHidden = profileMenu.classList.contains('hidden');
+          profileMenu.classList.toggle('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!switcherBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        profileMenu.querySelectorAll('.profile-option').forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            profileName.textContent = opt.getAttribute('data-profile');
+            profileInitial.textContent = opt.getAttribute('data-initial');
+            batteryValue.textContent = opt.getAttribute('data-battery') + '%';
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Daily wear goal slider
+      var slider = document.getElementById('wear-goal-slider');
+      var readout = document.getElementById('wear-goal-readout');
+      if (slider && readout) {
+        slider.addEventListener('input', function () {
+          readout.textContent = slider.value + ' hrs/day';
+        });
+      }
+
+      // Meal timer duration pills
+      document.querySelectorAll('.duration-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.duration-pill').forEach(function (p) {
+            p.classList.remove('bg-surface-card', 'text-primary', 'shadow-sm');
+            p.classList.add('text-on-surface-muted');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          pill.classList.add('bg-surface-card', 'text-primary', 'shadow-sm');
+          pill.classList.remove('text-on-surface-muted');
+          pill.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      // Notification switches
+      document.querySelectorAll('.notif-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var isOn = sw.getAttribute('aria-checked') === 'true';
+          var next = !isOn;
+          sw.setAttribute('aria-checked', String(next));
+          sw.classList.toggle('bg-calming-mint', next);
+          sw.classList.toggle('bg-neutral-muted', !next);
+          var thumb = sw.querySelector('span');
+          if (thumb) {
+            thumb.classList.toggle('translate-x-5', next);
+            thumb.classList.toggle('translate-x-0', !next);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

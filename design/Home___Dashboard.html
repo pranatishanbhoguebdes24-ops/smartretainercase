@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home / Dashboard — KindCase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2b63c2184da4223e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-alabaster': '#F8F9FA',
+        'calming-mint': '#2EC4B6',
+        'warm-coral': '#FF9F1C',
+        'dark-slate': '#121826',
+        'mint-tint': '#E5F4F0',
+        'mint-ink': '#005049',
+        'coral-tint': '#FFEEE0',
+        'coral-ink': '#683D00',
+        'neutral-muted': '#E1E3E4',
+        'status-green': '#22C55E',
+        'surface': '#F8F9FA',
+        'on-surface': '#121826',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#121826',
+        'surface-muted': '#F0F1F2',
+        'on-surface-muted': '#5C5F60',
+        'primary': '#006A62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E5F4F0',
+        'on-primary-container': '#003732',
+        'secondary-container': '#FFEEE0',
+        'on-secondary-container': '#683D00',
+        'outline': '#E1E3E4',
+        'outline-subtle': '#F0F1F2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Acme"', 'sans-serif'],
+        'headline': ['"Acme"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Acme&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-surface flex flex-col justify-between relative">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Profile Switcher Pill -->
+        <div class="relative">
+          <button id="profile-switcher-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-sm rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary active:scale-95">
+            <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm" id="profile-initial" data-design-text-token="label-sm">M</span>
+            <span class="font-label text-label-lg text-on-surface-card" id="profile-name" data-design-text-token="label-lg">Maya</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div id="profile-menu" role="listbox" aria-label="Switch child profile" class="hidden absolute left-0 mt-gutter-xs w-44 rounded-lg bg-surface-card border border-outline shadow-lg p-gutter-xs z-30">
+            <button type="button" role="option" aria-selected="true" data-profile="Maya" data-initial="M" data-hours="19.5" data-streak="12" data-battery="84" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm bg-primary-container text-on-primary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Maya (Upper + Lower)</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="option" aria-selected="false" data-profile="Leo" data-initial="L" data-hours="21.0" data-streak="19" data-battery="92" class="profile-option w-full flex items-center justify-between rounded-md px-gutter-sm py-gutter-sm text-on-surface-card hover:bg-surface-muted font-label text-label-sm">
+              <span data-design-text-token="label-sm">Leo (Night Guard)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Battery Indicator -->
+        <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="Case battery 84 percent" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card text-on-surface-card border border-outline px-gutter-md py-gutter-xs shadow-sm">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">battery_5_bar</span>
+          <span id="battery-value" class="font-label text-label-sm text-on-surface-card tabular-nums" data-design-text-token="label-sm">84%</span>
+        </div>
+      </div>
+
+      <!-- Connection Health Pill -->
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-card border border-outline-subtle px-gutter-sm py-gutter-xs shadow-sm">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Case connected" class="inline-block w-2 h-2 rounded-full bg-status-green"></span>
+          <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">Last synced 18s ago</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Daily goal: 22 hrs</span>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 px-page-margin pb-gutter-lg flex flex-col gap-gutter-md">
+
+      <!-- Centerpiece Card: Wear Progress Ring + Live Status + Meal Timer -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Daily retainer wear progress" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col items-center gap-gutter-sm">
+        <!-- Card Header & Live Status Badge -->
+        <div class="w-full flex items-center justify-between">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Today&#39;s Wear</h1>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Right on track for bedtime</p>
+          </div>
+          <span id="live-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-calming-mint" aria-hidden="true"></span>
+            <span id="live-status-text" class="font-label text-label-sm" data-design-text-token="label-sm">In Mouth</span>
+          </span>
+        </div>
+
+        <!-- Smooth Circular Progress Ring -->
+        <div class="relative w-40 h-40 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200" role="img" aria-label="19.5 out of 22 hours worn today">
+            <!-- Background Track -->
+            <circle cx="100" cy="100" r="84" fill="none" class="stroke-surface-muted" stroke-width="14"></circle>
+            <!-- Progress Arc (19.5 / 22 = 88.64% of 527.79 circumference -> dashoffset = 59.98) -->
+            <circle id="progress-ring-arc" cx="100" cy="100" r="84" fill="none" class="stroke-calming-mint transition-all duration-surface-enter ease-surface-enter" stroke-width="14" stroke-linecap="round" stroke-dasharray="527.79" stroke-dashoffset="59.98" style="transform-box: fill-box; transform-origin: center;"></circle>
+          </svg>
+
+          <!-- Ring Center Readout -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span id="hours-worn-value" class="font-headline text-display-lg-mobile text-on-surface-card tabular-nums" data-design-text-token="display-lg-mobile">19.5</span>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">/ 22 hrs</span>
+            <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">worn today</span>
+          </div>
+        </div>
+
+        <!-- Side-by-side Metric Pills: Worn Today & In Box Today -->
+        <div class="w-full grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs flex flex-col items-center text-center">
+            <span class="font-label text-label-xs text-mint-ink" data-design-text-token="label-xs">Worn Today</span>
+            <span class="font-title text-title-md text-on-primary-container tabular-nums" data-design-text-token="title-md">00:00:00</span>
+          </div>
+          <div class="rounded-full bg-surface text-on-surface border border-outline-subtle px-gutter-md py-gutter-xs flex flex-col items-center text-center">
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">In Box Today</span>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">00:00:00</span>
+          </div>
+        </div>
+
+        <!-- Subtle Active Meal Timer Banner -->
+        <button id="meal-timer-banner" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" type="button" class="w-full rounded-lg bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-xs transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-coral active:scale-[0.99]">
+          <div class="flex items-center gap-gutter-sm text-left">
+            <span class="w-7 h-7 rounded-full bg-surface-card text-warm-coral inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">timer</span>
+            </span>
+            <span id="meal-timer-label" class="font-label text-label-xs text-on-secondary-container tabular-nums" data-design-text-token="label-xs">In Case? Meal timer ready — 45m</span>
+          </div>
+          <span id="meal-timer-action" class="rounded-full bg-surface-card text-coral-ink px-gutter-sm py-gutter-xs font-label text-label-xs shrink-0 shadow-sm" data-design-text-token="label-xs">Start</span>
+        </button>
+      </section>
+
+      <!-- Compliance & Trends Section -->
+      <section aria-label="Compliance and weekly trends" class="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm">
+        <!-- Section Header + Streak Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface-card" data-design-text-token="headline-md">Compliance &amp; Trends</h2>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">2 streak freezes left</p>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-label-sm text-warm-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span id="streak-text" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">12-day streak</span>
+          </span>
+        </div>
+
+        <!-- 7-Day Bar Chart -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">Last 7 Days</span>
+            <span class="font-label text-label-xs text-primary tabular-nums" data-design-text-token="label-xs">22h goal</span>
+          </div>
+
+          <div class="relative pt-gutter-xs">
+            <!-- 22h Goal Reference Line -->
+            <div class="absolute left-0 right-0 top-7 border-t border-dashed border-primary opacity-40 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-24">
+              <!-- Mon: 22.1h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">22</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint h-[72%]" title="Monday: 22.1 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">M</span>
+              </div>
+              <!-- Tue: 21.8h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">22</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint h-[70%]" title="Tuesday: 21.8 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">T</span>
+              </div>
+              <!-- Wed: 22.3h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">22</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint h-[74%]" title="Wednesday: 22.3 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">W</span>
+              </div>
+              <!-- Thu: 18.4h (Partial) -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-coral-ink tabular-nums" data-design-text-token="label-xs">18</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-warm-coral h-[56%]" title="Thursday: 18.4 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">T</span>
+              </div>
+              <!-- Fri: 22.0h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">22</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint h-[72%]" title="Friday: 22.0 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">F</span>
+              </div>
+              <!-- Sat: 22.4h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-on-surface-muted tabular-nums" data-design-text-token="label-xs">22</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint h-[75%]" title="Saturday: 22.4 hrs"></div>
+                <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">S</span>
+              </div>
+              <!-- Sun (Today): 19.5h -->
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span class="font-label text-label-xs text-primary tabular-nums" data-design-text-token="label-xs">19.5</span>
+                <div class="w-full max-w-[24px] rounded-sm bg-calming-mint opacity-75 border border-primary h-[62%]" title="Today: 19.5 hrs so far"></div>
+                <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">S</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-outline-subtle">
+
+        <!-- Compact Monthly Compliance Calendar Grid -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-card" data-design-text-token="label-sm">December</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">
+                <span class="w-2.5 h-2.5 rounded-sm bg-calming-mint" aria-hidden="true"></span>Goal
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">
+                <span class="w-2.5 h-2.5 rounded-sm bg-warm-coral" aria-hidden="true"></span>Partial
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">
+                <span class="w-2.5 h-2.5 rounded-sm bg-neutral-muted" aria-hidden="true"></span>No data
+              </span>
+            </div>
+          </div>
+
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 gap-gutter-xs text-center">
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">S</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">M</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">T</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">W</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">T</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">F</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">S</span>
+          </div>
+
+          <!-- Compact Calendar Cells (December starts on Tuesday -> 2 leading empty slots) -->
+          <div class="grid grid-cols-7 gap-gutter-xs" role="grid" aria-label="December wear compliance calendar">
+            <div class="h-4 rounded-sm bg-surface-muted opacity-40" aria-hidden="true"></div>
+            <div class="h-4 rounded-sm bg-surface-muted opacity-40" aria-hidden="true"></div>
+            <!-- Dec 1 - Dec 4 (Current days) -->
+            <div class="h-4 rounded-sm bg-calming-mint" title="Dec 1: Goal met"></div>
+            <div class="h-4 rounded-sm bg-calming-mint" title="Dec 2: Goal met"></div>
+            <div class="h-4 rounded-sm bg-warm-coral" title="Dec 3: Partial wear (18.4 hrs)"></div>
+            <div class="h-4 rounded-sm bg-calming-mint ring-2 ring-primary ring-offset-1" title="Dec 4 (Today): 19.5 hrs so far"></div>
+            <!-- Dec 5 - Dec 31 (Upcoming / No data yet) -->
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 5: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 6: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 7: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 8: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 9: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 10: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 11: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 12: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 13: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 14: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 15: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 16: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 17: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 18: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 19: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 20: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 21: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 22: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 23: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 24: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 25: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 26: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 27: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 28: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 29: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 30: No data"></div>
+            <div class="h-4 rounded-sm bg-neutral-muted" title="Dec 31: No data"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <nav aria-label="Primary navigation" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="sticky bottom-0 left-0 right-0 z-20 bg-surface-card border-t border-outline-subtle px-gutter-sm py-gutter-sm shadow-[0_-4px_20px_-2px_rgba(18,24,38,0.04)]">
+      <div role="tablist" aria-label="Main tabs" class="grid grid-cols-4">
+        <button role="tab" id="tab-home" aria-selected="true" tabindex="0" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-primary font-label text-label-xs">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-xs">Home</span>
+        </button>
+        <button role="tab" id="tab-find" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-xs">Find &amp; Care</span>
+        </button>
+        <button role="tab" id="tab-progress" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-xs">Progress</span>
+        </button>
+        <button role="tab" id="tab-settings" aria-selected="false" tabindex="-1" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted font-label text-label-xs hover:text-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-xs">Settings</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var switcherBtn = document.getElementById('profile-switcher-btn');
+      var profileMenu = document.getElementById('profile-menu');
+      var profileName = document.getElementById('profile-name');
+      var profileInitial = document.getElementById('profile-initial');
+      var hoursWorn = document.getElementById('hours-worn-value');
+      var streakText = document.getElementById('streak-text');
+      var batteryValue = document.getElementById('battery-value');
+      var ringArc = document.getElementById('progress-ring-arc');
+
+      if (switcherBtn && profileMenu) {
+        switcherBtn.addEventListener('click', function () {
+          var isHidden = profileMenu.classList.contains('hidden');
+          profileMenu.classList.toggle('hidden', !isHidden);
+          switcherBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!switcherBtn.contains(e.target) && !profileMenu.contains(e.target)) {
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        var options = profileMenu.querySelectorAll('.profile-option');
+        options.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            var name = opt.getAttribute('data-profile');
+            var initial = opt.getAttribute('data-initial');
+            var hours = parseFloat(opt.getAttribute('data-hours'));
+            var streak = opt.getAttribute('data-streak');
+            var battery = opt.getAttribute('data-battery');
+
+            profileName.textContent = name;
+            profileInitial.textContent = initial;
+            hoursWorn.textContent = hours.toFixed(1);
+            streakText.textContent = streak + '-day streak';
+            batteryValue.textContent = battery + '%';
+
+            var circumference = 527.79;
+            var pct = Math.min(hours / 22, 1);
+            ringArc.setAttribute('stroke-dashoffset', (circumference * (1 - pct)).toFixed(2));
+
+            profileMenu.classList.add('hidden');
+            switcherBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Interactive Meal Timer Banner
+      var mealBanner = document.getElementById('meal-timer-banner');
+      var mealLabel = document.getElementById('meal-timer-label');
+      var mealAction = document.getElementById('meal-timer-action');
+      var statusText = document.getElementById('live-status-text');
+      var timerRunning = false;
+
+      if (mealBanner) {
+        mealBanner.addEventListener('click', function () {
+          timerRunning = !timerRunning;
+          if (timerRunning) {
+            mealLabel.textContent = 'Meal timer active — 44:59 left';
+            mealAction.textContent = 'Pause';
+            statusText.textContent = 'In Case';
+          } else {
+            mealLabel.textContent = 'In Case? Meal timer ready — 45m';
+            mealAction.textContent = 'Start';
+            statusText.textContent = 'In Mouth';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
