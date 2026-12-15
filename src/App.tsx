@@ -4,14 +4,18 @@ import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import { CasePairingView } from './components/CasePairingView';
 import { DayDetailView } from './components/DayDetailView';
+import { DeviceBridgeSheet } from './components/DeviceBridgeSheet';
 import { FindCare } from './components/FindCare';
 import { HomeDashboard } from './components/HomeDashboard';
 import { OnboardingView } from './components/OnboardingView';
 import { ProgressView } from './components/ProgressView';
-import { RawSerialDrawer } from './components/RawSerialDrawer';
 import { SettingsView } from './components/SettingsView';
 import { INITIAL_PROFILES } from './data/initialState';
-import { ParsedAppData, useEsp32Serial } from './hooks/useEsp32Serial';
+import {
+  BleHistoryDay,
+  ParsedAppData,
+  useEsp32Bridge,
+} from './hooks/useEsp32Bridge';
 import {
   ChildProfile,
   DayRecord,
@@ -63,6 +67,9 @@ export default function App() {
   const [selectedDayId, setSelectedDayId] = useState<string | null>(null);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
   const [ringing, setRinging] = useState<boolean>(false);
+  const [lostAlertActive, setLostAlertActive] = useState<boolean>(false);
+  const [reminderBuzzing, setReminderBuzzing] = useState<boolean>(false);
+  const [bridgeSheetOpen, setBridgeSheetOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const activeProfile = useMemo(
@@ -117,10 +124,48 @@ export default function App() {
         remainingSeconds: total,
         totalSeconds: total,
       });
+      setReminderBuzzing(false);
     }
   }, []);
 
-  const serial = useEsp32Serial({ onAppData: handleIncomingAppData });
+  const handleBatteryUpdate = useCallback((pct: number) => {
+    const currentId = activeProfileRef.current.id;
+    setProfiles((prev) =>
+      prev.map((p) => (p.id === currentId ? { ...p, battery: pct } : p))
+    );
+  }, []);
+
+  const handleHistorySync = useCallback((days: BleHistoryDay[]) => {
+    const currentId = activeProfileRef.current.id;
+    setProfiles((prev) =>
+      prev.map((p) => {
+        if (p.id !== currentId) return p;
+        // Map yesterday (daysAgo=1) -> index 5 (Sat), daysAgo=2 -> index 4, etc. if populated
+        const nextWeekly = p.weeklyDays.map((day, idx) => {
+          if (day.isToday) return day;
+          const daysAgo = 6 - idx; // Mon=6..Sat=1
+          const match = days.find((d) => d.daysAgo === daysAgo);
+          if (match && (match.wornSec > 0 || match.inCaseSec > 0)) {
+            return {
+              ...day,
+              hoursWorn: Number((match.wornSec / 3600).toFixed(1)),
+            };
+          }
+          return day;
+        });
+        return { ...p, weeklyDays: nextWeekly };
+      })
+    );
+  }, []);
+
+  const bridge = useEsp32Bridge({
+    onAppData: handleIncomingAppData,
+    onBatteryUpdate: handleBatteryUpdate,
+    onReminderBuzzing: setReminderBuzzing,
+    onRingStateSync: setRinging,
+    onLostAlertSync: setLostAlertActive,
+    onHistorySync: handleHistorySync,
+  });
 
   // Persist profiles & active profile
   useEffect(() => {
@@ -132,11 +177,11 @@ export default function App() {
     }
   }, [profiles, activeProfileId]);
 
-  // 1-second live tick: drives local fallback counters when USB is disconnected,
+  // 1-second live tick: drives fallback counters when disconnected,
   // and always ticks the Smart Meal Timer countdown when IN_CASE & unpaused.
   useEffect(() => {
     const interval = window.setInterval(() => {
-      if (!serial.isConnected) {
+      if (!bridge.isConnected) {
         setProfiles((prev) =>
           prev.map((p) => {
             if (p.id !== activeProfileId) return p;
@@ -166,7 +211,7 @@ export default function App() {
     }, 1000);
 
     return () => window.clearInterval(interval);
-  }, [activeProfileId, serial.isConnected]);
+  }, [activeProfileId, bridge.isConnected]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -224,9 +269,10 @@ export default function App() {
         remainingSeconds: total,
         totalSeconds: total,
       });
+      setReminderBuzzing(false);
     }
 
-    serial.appendLog(
+    bridge.appendLog(
       'sys',
       `Simulated state -> ${nextInMouth ? 'IN_MOUTH' : 'IN_CASE'}`
     );
@@ -240,21 +286,53 @@ export default function App() {
     }));
   };
 
-  const handleResetTimers = async () => {
-    await serial.sendCommand('RESET\n');
+  const handleResetToday = async () => {
+    await bridge.sendResetToday();
     updateActiveProfile((p) => ({
       ...p,
       wornSecondsSession: 0,
       inBoxSecondsSession: 0,
       todayHours: 0,
     }));
-    showToast('Timers reset to 00:00:00');
+    showToast('Today timers reset to 00:00:00');
+  };
+
+  const handleResetHistory = async () => {
+    await bridge.sendResetAll();
+    updateActiveProfile((p) => ({
+      ...p,
+      wornSecondsSession: 0,
+      inBoxSecondsSession: 0,
+      todayHours: 0,
+      monthlyDaysMet: 0,
+      weeklyDays: p.weeklyDays.map((d) => ({ ...d, hoursWorn: 0, frozen: false })),
+    }));
+    showToast('Today & history cleared.');
   };
 
   const handleToggleRing = async () => {
     const next = !ringing;
     setRinging(next);
-    await serial.sendCommand(next ? 'RING\n' : 'STOP\n');
+    if (next) {
+      await bridge.sendRing();
+    } else {
+      setLostAlertActive(false);
+      await bridge.sendStop();
+    }
+  };
+
+  const handleTriggerLostAlarm = async () => {
+    setLostAlertActive(true);
+    await bridge.sendLostAlarm();
+    showToast('Lost case alarm triggered.');
+  };
+
+  const handleMuteAllAlarms = async () => {
+    setRinging(false);
+    setLostAlertActive(false);
+    setReminderBuzzing(false);
+    await bridge.sendMuteAll();
+    showToast('All case alarms muted.');
   };
 
   const handleOpenDayDetail = (day: DayRecord) => {
@@ -472,68 +550,20 @@ export default function App() {
     currentView === 'day-detail';
 
   return (
-    <div className="min-h-screen w-full bg-[#ECEFF3] text-on-surface flex flex-col justify-between p-0 sm:p-5 gap-4">
-      {/* Top-Right Hardware & Simulation Controls (Outside Phone Frame) */}
-      <div className="w-full max-w-6xl mx-auto px-4 pt-3 sm:px-0 sm:pt-0 flex flex-wrap items-center justify-end gap-2.5 no-print">
-        <button
-          type="button"
-          onClick={handleToggleSimulateState}
-          className="min-h-[38px] inline-flex items-center gap-2 rounded-full bg-surface-card text-on-surface-card border border-outline px-3.5 py-1.5 font-label text-label-xs shadow-sm hover:bg-surface-muted transition-colors active:scale-95"
-        >
-          <span
-            className={`w-2 h-2 rounded-full ${
-              activeProfile.inMouth ? 'bg-calming-mint' : 'bg-warm-coral'
-            }`}
-            aria-hidden="true"
-          />
-          <span>
-            Simulate: {activeProfile.inMouth ? 'In Mouth' : 'In Case'}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          disabled={serial.isConnecting}
-          onClick={serial.isConnected ? serial.disconnect : serial.connect}
-          className={`min-h-[38px] inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-label text-label-sm shadow-sm transition-all active:scale-95 ${
-            serial.isConnected
-              ? 'bg-primary-container text-on-primary-container border border-calming-mint/50 hover:opacity-90'
-              : 'bg-dark-slate text-white hover:bg-dark-slate/90'
-          }`}
-        >
-          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-            {serial.isConnected ? 'usb' : 'cable'}
-          </span>
-          <span>
-            {serial.isConnecting
-              ? 'Connecting...'
-              : serial.isConnected
-                ? 'Disconnect ESP32'
-                : 'Connect ESP32 (USB)'}
-          </span>
-        </button>
-      </div>
-
-      {serial.errorMessage && (
-        <div className="w-full max-w-md mx-auto px-4 sm:px-0 no-print">
-          <div className="rounded-lg bg-secondary-container text-on-secondary-container px-3.5 py-2 font-body text-label-xs text-center border border-warm-coral/30">
-            {serial.errorMessage}
-          </div>
-        </div>
-      )}
-
-      {/* Centered Mobile Phone Frame (Exact Stitch Design Viewport) */}
-      <div className="w-full max-w-[430px] mx-auto bg-surface sm:rounded-[38px] sm:border-[6px] sm:border-dark-slate/90 sm:shadow-[0_24px_60px_-12px_rgba(18,24,38,0.22)] flex flex-col justify-between relative overflow-hidden min-h-[760px] sm:h-[780px]">
+    <div className="min-h-screen w-full bg-[#ECEFF3] text-on-surface flex items-center justify-center sm:p-6">
+      {/* Centered Mobile Phone Frame — All Controls Neatly Inside the App */}
+      <div className="w-full max-w-[430px] mx-auto bg-surface sm:rounded-[38px] sm:border-[6px] sm:border-dark-slate/90 sm:shadow-[0_24px_60px_-12px_rgba(18,24,38,0.22)] flex flex-col justify-between relative overflow-hidden min-h-screen sm:min-h-[820px] sm:h-[min(860px,calc(100vh-3rem))]">
         {!isContextualFlow && (
           <AppHeader
             profiles={profiles}
             activeProfile={activeProfile}
-            isUsbConnected={serial.isConnected}
+            connectionMode={bridge.connectionMode}
             onSelectProfile={handleSelectProfile}
             onNavigateScreen={(screen) => {
               if (screen === 'case-pairing') setEditingProfileId(null);
               setCurrentView(screen);
             }}
+            onOpenBridgeSheet={() => setBridgeSheetOpen(true)}
           />
         )}
 
@@ -607,9 +637,13 @@ export default function App() {
               >
                 <HomeDashboard
                   profile={activeProfile}
+                  isLiveConnected={bridge.isConnected}
+                  reminderBuzzing={reminderBuzzing}
                   mealTimer={mealTimer}
+                  onToggleSimulateState={handleToggleSimulateState}
                   onToggleMealTimerPause={handleToggleMealTimerPause}
-                  onResetTimers={handleResetTimers}
+                  onResetTimers={handleResetToday}
+                  onMuteReminder={handleMuteAllAlarms}
                   onOpenDayDetail={handleOpenDayDetail}
                 />
               </motion.div>
@@ -626,15 +660,22 @@ export default function App() {
               >
                 <FindCare
                   profile={activeProfile}
+                  connectionMode={bridge.connectionMode}
                   ringing={ringing}
+                  lostAlertActive={lostAlertActive}
                   onToggleRing={handleToggleRing}
+                  onTriggerLostAlarm={handleTriggerLostAlarm}
+                  onMuteAllAlarms={handleMuteAllAlarms}
+                  onResetToday={handleResetToday}
+                  onResetHistory={handleResetHistory}
                   onToggleHygieneReminder={(enabled) =>
                     updateActiveProfile((p) => ({
                       ...p,
                       notifications: { ...p.notifications, hygiene: enabled },
                     }))
                   }
-                  onSyncNow={() => {
+                  onSyncNow={async () => {
+                    await bridge.syncTimeAndHistory();
                     updateActiveProfile((p) => ({
                       ...p,
                       lastSyncedSecondsAgo: 0,
@@ -642,6 +683,7 @@ export default function App() {
                     }));
                     showToast(`${activeProfile.caseName} synced.`);
                   }}
+                  onOpenBridgeSheet={() => setBridgeSheetOpen(true)}
                 />
               </motion.div>
             )}
@@ -730,6 +772,22 @@ export default function App() {
           <BottomNav activeTab={activeMainTab} onSelectTab={handleNavigateTab} />
         )}
 
+        {/* In-App Smart Case Hardware Sheet (USB, BLE, Simulator, Logs, Sketch) */}
+        <DeviceBridgeSheet
+          open={bridgeSheetOpen}
+          connectionMode={bridge.connectionMode}
+          isConnecting={bridge.isConnecting}
+          errorMessage={bridge.errorMessage}
+          inMouth={activeProfile.inMouth}
+          logs={bridge.logs}
+          onClose={() => setBridgeSheetOpen(false)}
+          onConnectUsb={bridge.connectUsb}
+          onConnectBle={bridge.connectBle}
+          onDisconnect={bridge.disconnect}
+          onToggleSimulate={handleToggleSimulateState}
+          onClearLogs={bridge.clearLogs}
+        />
+
         <AnimatePresence>
           {toastMessage && (
             <motion.div
@@ -744,15 +802,6 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Collapsible Raw Serial Log Drawer (Bottom Outside Phone Frame) */}
-      <div className="px-4 pb-3 sm:px-0 sm:pb-0 no-print">
-        <RawSerialDrawer
-          logs={serial.logs}
-          isUsbConnected={serial.isConnected}
-          onClearLogs={serial.clearLogs}
-        />
       </div>
     </div>
   );

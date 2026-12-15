@@ -1,21 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { ConnectionMode } from '../hooks/useEsp32Bridge';
 import { ChildProfile, ScreenView } from '../types/kindcase';
 
 interface AppHeaderProps {
   profiles: ChildProfile[];
   activeProfile: ChildProfile;
-  isUsbConnected: boolean;
+  connectionMode: ConnectionMode;
   onSelectProfile: (profileId: string) => void;
   onNavigateScreen: (screen: ScreenView) => void;
+  onOpenBridgeSheet: () => void;
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   profiles,
   activeProfile,
-  isUsbConnected,
+  connectionMode,
   onSelectProfile,
   onNavigateScreen,
+  onOpenBridgeSheet,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,11 +33,15 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  const syncLabel = isUsbConnected
-    ? 'Connected • Live'
-    : activeProfile.lastSyncedSecondsAgo <= 2
-      ? 'Last synced just now'
-      : `Last synced ${activeProfile.lastSyncedSecondsAgo}s ago`;
+  const isLive = connectionMode !== 'none';
+  const syncLabel =
+    connectionMode === 'usb'
+      ? 'Connected • USB Live'
+      : connectionMode === 'ble'
+        ? 'Connected • BLE Live'
+        : activeProfile.lastSyncedSecondsAgo <= 2
+          ? 'Last synced just now • Connect'
+          : `Last synced ${activeProfile.lastSyncedSecondsAgo}s ago • Connect`;
 
   const batteryIcon =
     activeProfile.battery >= 85
@@ -163,32 +170,35 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         </div>
       </div>
 
-      {/* Connection Health Pill & Daily Goal */}
+      {/* Interactive Connection Health Pill (Opens In-App Hardware Sheet) */}
       <div className="flex items-center justify-between gap-gutter-sm">
-        <div
-          className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-sm py-gutter-xs shadow-sm border transition-colors duration-200 ${
-            isUsbConnected
-              ? 'bg-primary-container border-calming-mint/40'
-              : 'bg-surface-card border-outline-subtle'
+        <button
+          type="button"
+          onClick={onOpenBridgeSheet}
+          className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-sm py-gutter-xs shadow-sm border transition-all duration-150 active:scale-95 ${
+            isLive
+              ? 'bg-primary-container border-calming-mint/50 hover:opacity-90'
+              : 'bg-surface-card border-outline-subtle hover:bg-surface-muted'
           }`}
         >
           <span
             role="status"
-            aria-label={isUsbConnected ? 'ESP32 Connected Live' : 'Case connected'}
+            aria-label={isLive ? 'ESP32 Connected Live' : 'Case offline'}
             className={`inline-block w-2 h-2 rounded-full ${
-              isUsbConnected
+              isLive
                 ? 'bg-calming-mint animate-pulse shadow-[0_0_8px_#2EC4B6]'
                 : 'bg-status-green'
             }`}
           />
           <span
             className={`font-label text-label-xs tabular-nums ${
-              isUsbConnected ? 'text-on-primary-container font-semibold' : 'text-on-surface-muted'
+              isLive ? 'text-on-primary-container font-semibold' : 'text-on-surface-muted'
             }`}
           >
             {syncLabel}
           </span>
-        </div>
+        </button>
+
         <span className="font-body text-body-sm text-on-surface-muted tabular-nums">
           Daily goal: {activeProfile.dailyGoalHours} hrs
         </span>

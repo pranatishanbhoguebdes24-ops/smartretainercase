@@ -5,9 +5,13 @@ import { formatHMS, formatMMSS } from '../utils/chime';
 
 interface HomeDashboardProps {
   profile: ChildProfile;
+  isLiveConnected: boolean;
+  reminderBuzzing: boolean;
   mealTimer: MealTimerState;
+  onToggleSimulateState: () => void;
   onToggleMealTimerPause: () => void;
   onResetTimers: () => void;
+  onMuteReminder: () => void;
   onOpenDayDetail: (day: DayRecord) => void;
 }
 
@@ -15,9 +19,13 @@ const CIRCUMFERENCE = 527.79; // 2 * pi * 84
 
 export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   profile,
+  isLiveConnected,
+  reminderBuzzing,
   mealTimer,
+  onToggleSimulateState,
   onToggleMealTimerPause,
   onResetTimers,
+  onMuteReminder,
   onOpenDayDetail,
 }) => {
   const [selectedCalendarDay, setSelectedCalendarDay] = useState<{
@@ -67,14 +75,27 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.span
+            <motion.button
               key={profile.inMouth ? 'in-mouth' : 'in-case'}
+              type="button"
+              onClick={() => {
+                if (!isLiveConnected) {
+                  onToggleSimulateState();
+                }
+              }}
+              title={
+                isLiveConnected
+                  ? 'Live hardware state'
+                  : 'Tap to simulate In Mouth / In Case'
+              }
               initial={{ scale: 0.85, opacity: 0.6 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.85, opacity: 0.6 }}
               transition={{ type: 'spring', stiffness: 450, damping: 24 }}
               role="status"
-              className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs whitespace-nowrap shrink-0 transition-opacity ${
+                !isLiveConnected ? 'cursor-pointer hover:opacity-85 active:scale-95' : 'cursor-default'
+              } ${
                 profile.inMouth
                   ? 'bg-primary-container text-on-primary-container'
                   : 'bg-secondary-container text-on-secondary-container'
@@ -89,7 +110,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               <span className="font-label text-label-sm">
                 {profile.inMouth ? 'In Mouth' : 'In Case'}
               </span>
-            </motion.span>
+            </motion.button>
           </AnimatePresence>
         </div>
 
@@ -167,7 +188,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
               animate={{ height: 'auto', opacity: 1, y: 0 }}
               exit={{ height: 0, opacity: 0, y: -6 }}
               transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-              className="w-full overflow-hidden"
+              className="w-full overflow-hidden flex flex-col gap-1.5"
             >
               <button
                 type="button"
@@ -190,12 +211,52 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
                   {mealTimer.paused ? 'Resume' : 'Pause'}
                 </span>
               </button>
+
+              {reminderBuzzing && (
+                <div className="w-full rounded-lg bg-coral-tint border border-warm-coral/40 px-gutter-sm py-2 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="material-symbols-outlined text-body-md text-warm-coral animate-bounce" aria-hidden="true">
+                      notifications_active
+                    </span>
+                    <span className="font-label text-label-xs text-coral-ink truncate">
+                      Case buzzer active — time to wear retainers
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onMuteReminder}
+                    className="rounded-full bg-surface-card text-coral-ink px-2.5 py-1 font-label text-label-xs shadow-sm shrink-0 hover:opacity-90"
+                  >
+                    Mute
+                  </button>
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Reset Timers Action */}
-        <div className="w-full flex justify-end pt-0.5">
+        {/* Bottom Card Controls: Offline Demo Toggle + Reset Timers */}
+        <div className="w-full flex items-center justify-between gap-2 pt-0.5">
+          {!isLiveConnected ? (
+            <button
+              type="button"
+              onClick={onToggleSimulateState}
+              className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-surface px-gutter-sm py-1.5 font-label text-label-xs text-on-surface-muted hover:text-on-surface hover:bg-surface-muted transition-colors active:scale-95"
+            >
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  profile.inMouth ? 'bg-calming-mint' : 'bg-warm-coral'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Switch to {profile.inMouth ? 'In Case' : 'In Mouth'}</span>
+            </button>
+          ) : (
+            <span className="font-label text-label-xs text-primary">
+              Hardware syncing live
+            </span>
+          )}
+
           <button
             type="button"
             onClick={onResetTimers}
@@ -252,7 +313,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
 
           <div className="relative pt-gutter-xs">
-            {/* Goal Reference Line */}
             <div
               className="absolute left-0 right-0 top-7 border-t border-dashed border-primary opacity-40 pointer-events-none"
               aria-hidden="true"

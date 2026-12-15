@@ -1,22 +1,37 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { ConnectionMode } from '../hooks/useEsp32Bridge';
 import { ChildProfile } from '../types/kindcase';
 import { playGentleChime } from '../utils/chime';
 
 interface FindCareProps {
   profile: ChildProfile;
+  connectionMode: ConnectionMode;
   ringing: boolean;
+  lostAlertActive: boolean;
   onToggleRing: () => void;
+  onTriggerLostAlarm: () => void;
+  onMuteAllAlarms: () => void;
+  onResetToday: () => void;
+  onResetHistory: () => void;
   onToggleHygieneReminder: (enabled: boolean) => void;
   onSyncNow: () => void;
+  onOpenBridgeSheet: () => void;
 }
 
 export const FindCare: React.FC<FindCareProps> = ({
   profile,
+  connectionMode,
   ringing,
+  lostAlertActive,
   onToggleRing,
+  onTriggerLostAlarm,
+  onMuteAllAlarms,
+  onResetToday,
+  onResetHistory,
   onToggleHygieneReminder,
   onSyncNow,
+  onOpenBridgeSheet,
 }) => {
   const [syncedBanner, setSyncedBanner] = useState(false);
 
@@ -54,19 +69,21 @@ export const FindCare: React.FC<FindCareProps> = ({
           <span
             role="status"
             className={`inline-flex items-center gap-gutter-xs rounded-full px-gutter-sm py-gutter-xs whitespace-nowrap shrink-0 transition-colors ${
-              ringing
+              ringing || lostAlertActive
                 ? 'bg-primary-container text-on-primary-container'
                 : 'bg-surface-muted text-on-surface-muted'
             }`}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                ringing ? 'bg-calming-mint animate-pulse' : 'bg-on-surface-muted'
+                ringing || lostAlertActive
+                  ? 'bg-calming-mint animate-pulse'
+                  : 'bg-on-surface-muted'
               }`}
               aria-hidden="true"
             />
             <span className="font-label text-label-xs">
-              {ringing ? 'Ringing' : 'Ready'}
+              {ringing ? 'Ringing' : lostAlertActive ? 'Lost Alert' : 'Ready'}
             </span>
           </span>
         </div>
@@ -123,9 +140,8 @@ export const FindCare: React.FC<FindCareProps> = ({
               />
             </svg>
 
-            {/* Expanding Mint Radar Rings overlay when ringing */}
             <AnimatePresence>
-              {ringing && (
+              {(ringing || lostAlertActive) && (
                 <div
                   className="absolute inset-0 pointer-events-none flex items-center justify-center"
                   aria-hidden="true"
@@ -210,11 +226,9 @@ export const FindCare: React.FC<FindCareProps> = ({
             }`}
           >
             <motion.span
-              layout
-              transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-              className={`inline-block h-5 w-5 rounded-full bg-surface-card shadow-sm ${
-                profile.notifications.hygiene ? 'translate-x-5' : 'translate-x-0'
-              }`}
+              animate={{ x: profile.notifications.hygiene ? 20 : 0 }}
+              transition={{ type: 'spring', stiffness: 520, damping: 32 }}
+              className="inline-block h-5 w-5 rounded-full bg-surface-card shadow-sm"
             />
           </button>
         </div>
@@ -232,7 +246,7 @@ export const FindCare: React.FC<FindCareProps> = ({
         </div>
       </section>
 
-      {/* Card 3: Device & Sync Diagnostics */}
+      {/* Card 3: Device & Sync Diagnostics + ESP32 Hardware Controls */}
       <section
         aria-label="Device and sync diagnostics"
         className="rounded-xl bg-surface-card text-on-surface-card border border-outline-subtle p-gutter-md shadow-[0_4px_20px_-2px_rgba(18,24,38,0.05)] flex flex-col gap-gutter-sm"
@@ -269,13 +283,75 @@ export const FindCare: React.FC<FindCareProps> = ({
           </div>
           <div className="rounded-lg bg-surface p-gutter-sm border border-outline-subtle flex flex-col gap-gutter-xs">
             <span className="font-label text-label-xs text-on-surface-muted">
-              Auto-time sync
+              Hardware link
             </span>
             <span className="font-label text-label-sm text-primary">
-              On • Matched
+              {connectionMode === 'usb'
+                ? 'USB • 115200'
+                : connectionMode === 'ble'
+                  ? 'BLE • Linked'
+                  : 'Offline Demo'}
             </span>
           </div>
         </div>
+
+        {/* Neat In-App ESP32 Case Controls */}
+        <div className="grid grid-cols-2 gap-gutter-xs pt-1">
+          <button
+            type="button"
+            onClick={onTriggerLostAlarm}
+            className="min-h-[38px] rounded-lg bg-surface border border-outline-subtle px-2.5 py-1.5 font-label text-label-xs text-on-surface-card hover:bg-surface-muted transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <span className="material-symbols-outlined text-body-sm text-warm-coral" aria-hidden="true">
+              campaign
+            </span>
+            <span>Lost Alarm</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onMuteAllAlarms}
+            className="min-h-[38px] rounded-lg bg-surface border border-outline-subtle px-2.5 py-1.5 font-label text-label-xs text-on-surface-card hover:bg-surface-muted transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <span className="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">
+              volume_off
+            </span>
+            <span>Mute Alarms</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onResetToday}
+            className="min-h-[38px] rounded-lg bg-surface border border-outline-subtle px-2.5 py-1.5 font-label text-label-xs text-on-surface-card hover:bg-surface-muted transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <span className="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">
+              restart_alt
+            </span>
+            <span>Reset Today</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onResetHistory}
+            className="min-h-[38px] rounded-lg bg-surface border border-outline-subtle px-2.5 py-1.5 font-label text-label-xs text-on-surface-card hover:bg-surface-muted transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <span className="material-symbols-outlined text-body-sm text-on-surface-muted" aria-hidden="true">
+              delete_sweep
+            </span>
+            <span>Reset History</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenBridgeSheet}
+          className="w-full min-h-[42px] rounded-full bg-primary-container text-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-1.5"
+        >
+          <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+            cable
+          </span>
+          <span>USB / BLE Connection, Serial Log &amp; Sketch</span>
+        </button>
       </section>
     </main>
   );
